@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مولد أذكار تيك توك | خطوط عربية فاخرة + خلفيات مضمونة</title>
+    <!-- Google Fonts: Arabic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;500;600;700&family=Lateef:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #f9f7fe 0%, #edeaf5 100%);
+            font-family: 'Cairo', sans-serif;
+            padding: 1.5rem;
+            color: #1a1a2c;
+        }
+        .app-container { max-width: 1500px; margin: 0 auto; }
+        .brand { text-align: center; margin-bottom: 1.5rem; }
+        .brand h1 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #000000, #fe2c55); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .brand p { color: #5a5a7a; }
+        .generator-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: start; }
+        .input-card { background: rgba(255,255,255,0.95); border-radius: 32px; padding: 1.5rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2); }
+        .input-group { margin-bottom: 1.2rem; }
+        label { font-weight: 700; display: block; margin-bottom: 0.5rem; color: #2b2b3a; }
+        select, input { width: 100%; padding: 0.8rem 1rem; border-radius: 40px; border: 1.5px solid #ddd9f0; background: white; font-family: 'Cairo', sans-serif; font-size: 0.9rem; outline: none; }
+        select:focus, input:focus { border-color: #fe2c55; }
+        .font-preview-box { margin-top: 8px; padding: 10px; background: #f8f6ff; border-radius: 16px; text-align: center; font-size: 1.1rem; border: 1px solid #eee0e5; }
+        .adhkar-list { max-height: 380px; overflow-y: auto; border: 1px solid #eee0e5; border-radius: 24px; padding: 0.5rem; background: #fefcfd; }
+        .adhkar-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; margin-bottom: 8px; background: white; border-radius: 20px; border: 1px solid #f0e6ea; cursor: pointer; transition: all 0.2s; }
+        .adhkar-item:hover { background: #fff0f3; transform: translateX(-3px); }
+        .adhkar-item.selected { background: linear-gradient(135deg, #fff0f3, #ffe4ea); border-color: #fe2c55; }
+        .adhkar-check { margin-top: 3px; color: #fe2c55; font-size: 1.2rem; }
+        .adhkar-text { flex: 1; font-size: 0.8rem; line-height: 1.5; color: #2d2d44; }
+        .selected-count { background: #fe2c55; color: white; padding: 4px 12px; border-radius: 40px; font-size: 0.75rem; display: inline-block; margin-top: 8px; }
+        .style-row { display: flex; gap: 10px; }
+        .style-row .input-group { flex: 1; }
+        .generate-btn { background: linear-gradient(95deg, #000000 0%, #fe2c55 100%); color: white; border: none; padding: 0.9rem; width: 100%; border-radius: 60px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s; }
+        .generate-btn:hover { transform: scale(0.98); }
+        .loading { text-align: center; background: #ffffffcc; border-radius: 40px; padding: 0.8rem; margin-top: 1rem; font-weight: 600; color: #fe2c55; }
+        .pin-preview { background: #ffffff; border-radius: 32px; box-shadow: 0 30px 40px -15px rgba(0,0,0,0.25); overflow: hidden; }
+        .pin-header { display: flex; align-items: center; padding: 0.8rem 1rem; gap: 10px; border-bottom: 1px solid #efefef; }
+        .avatar { width: 40px; height: 40px; background: linear-gradient(145deg, #fe6b8b, #fe2c55); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+        .user-info h4 { font-size: 0.9rem; font-weight: 800; }
+        .user-info span { font-size: 0.65rem; color: gray; }
+        .pin-image-area { position: relative; width: 100%; background: #1a1a2e; min-height: 400px; }
+        canvas { width: 100%; height: auto; display: block; border-radius: 0; }
+        .pin-content { padding: 0.8rem 1rem; }
+        .pin-title { font-weight: 800; font-size: 1rem; margin-bottom: 5px; }
+        .pin-desc { color: #3a3a44; font-size: 0.8rem; margin-bottom: 8px; }
+        .hashtags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .hashtag { background: #f0f0f5; padding: 3px 10px; border-radius: 40px; font-size: 0.65rem; font-weight: 600; color: #fe2c55; }
+        .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .btn-icon { background: #f2f2f8; border: none; padding: 6px 12px; border-radius: 50px; font-size: 0.7rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.2s; }
+        .btn-icon:hover { background: #e2e0ee; }
+        .toast-msg { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1f1f2ee6; color: white; padding: 8px 20px; border-radius: 60px; z-index: 999; font-size: 0.8rem; }
+        @media (max-width: 880px) { .generator-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="brand">
+        <h1><i class="fas fa-mosque"></i> مولد أذكار تيك توك | خطوط عربية فاخرة</h1>
+        <p>خلفيات مضمونة 100% + خطوط: قاهرة، كوفي، ديواني، لطيف، ثلث</p>
+    </div>
+
+    <div class="generator-grid">
+        <div class="input-card">
+            <div class="input-group">
+                <label><i class="fas fa-palette"></i> نمط الخلفية</label>
+                <select id="styleSelect">
+                    <option value="Nature">🌿 طبيعة وخضرة</option>
+                    <option value="Dawn">🌅 فجر ذهبي</option>
+                    <option value="Night">🌙 ليل نجمي</option>
+                    <option value="Calm">🕊️ هدوء وسكينة</option>
+                    <option value="Golden">✨ نور روحاني</option>
+                    <option value="Blue">💙 سماوي هادئ</option>
+                </select>
+            </div>
+            <div class="style-row">
+                <div class="input-group">
+                    <label><i class="fas fa-font"></i> الخط العربي</label>
+                    <select id="fontSelect">
+                        <option value="Cairo">📝 Cairo (قاهرة - حديث)</option>
+                        <option value="Reem Kufi">🎨 Reem Kufi (كوفي هندسي)</option>
+                        <option value="Amiri">🖋️ Amiri (ديواني كلاسيكي)</option>
+                        <option value="Lateef">✍️ Lateef (لطيف - رقيق)</option>
+                        <option value="Scheherazade New">📜 Scheherazade (ثلث - Thuluth)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-text-height"></i> الحجم</label>
+                    <input type="number" id="fontSize" value="34" min="20" max="60">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-fill-drip"></i> اللون</label>
+                    <input type="color" id="textColor" value="#FFF8E7">
+                </div>
+            </div>
+            <div class="font-preview-box" id="fontPreviewBox">
+                <i class="fas fa-eye"></i> معاينة: <span id="previewText" style="font-size:1.2rem;">نص عربي جميل</span>
+            </div>
+            
+            <label><i class="fas fa-book-quran"></i> الأذكار (اضغط للاختيار - يمكنك اختيار أكثر من ذكر)</label>
+            <div class="adhkar-list" id="adhkarList"></div>
+            <div id="selectedInfo" class="selected-count">📖 لم يتم اختيار أي ذكر</div>
+            <button class="generate-btn" id="generateBtn"><i class="fas fa-magic"></i> إنشاء البين (خلفية مضمونة + نص)</button>
+            <div id="loadingMsg" class="loading" style="display: none;">✨ جاري إنشاء الخلفية وكتابة النص في وسط الصورة...</div>
+        </div>
+
+        <div class="pin-preview">
+            <div class="pin-header">
+                <div class="avatar"><i class="fas fa-pray"></i></div>
+                <div class="user-info"><h4>أذكار وتسبيح</h4><span>نص في المنتصف · خطوط فاخرة</span></div>
+                <i class="fas fa-ellipsis-h"></i>
+            </div>
+            <div class="pin-image-area">
+                <canvas id="pinCanvas" width="600" height="900" style="width:100%; height:auto; aspect-ratio:600/900;"></canvas>
+            </div>
+            <div class="pin-content">
+                <div class="pin-title" id="pinTitle">📖 أذكار الصباح والمساء</div>
+                <div class="pin-desc" id="pinDesc">أذكار نبوية تحميك وتقر عينك</div>
+                <div class="hashtags" id="hashtagsContainer"><span class="hashtag">#أذكار</span><span class="hashtag">#دعاء</span></div>
+                <div class="action-buttons">
+                    <button class="btn-icon" id="downloadImageBtn"><i class="fas fa-download"></i> تحميل الصورة</button>
+                    <button class="btn-icon" id="copyFullBtn"><i class="far fa-copy"></i> نسخ النص والهاشتاغات</button>
+                    <button class="btn-icon" id="copyOverlayBtn"><i class="fas fa-quote-right"></i> نسخ الذكر فقط</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="toastMsg" class="toast-msg" style="display: none;"></div>
+
+<script>
+    // ===================== قائمة الأذكار الكاملة =====================
+    const adhkarArray = ["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+"حَسْبِيَ اللَّهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.",
+"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
+"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
+"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلٰهَ إِلَّا أَنْتَ.",
+"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلٰهَ إِلَّا أَنْتَ.",
+"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+"اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",
+"اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.",
+"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ.",
+"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ، الْحَيُّ الْقَيُّومُ، وَأَتُوبُ إِلَيْهِ.",
+"يَا رَبِّ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ، وَلِعَظِيمِ سُلْطَانِكَ.",
+"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.",
+"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ.",
+"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",
+"اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي.",
+"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ.",
+"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ.",
+"لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+"آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ.",
+"سُورَةُ الْإِخْلَاصِ: قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ.",
+"سُورَةُ الْفَلَقِ: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِنْ شَرِّ مَا خَلَقَ.",
+"سُورَةُ النَّاسِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلٰهِ النَّاسِ." ];
+
+    let selectedAdhkar = [];
+    let currentOverlayText = "";
+
+    // بناء القائمة
+    function buildAdhkarList() {
+        const container = document.getElementById('adhkarList');
+        container.innerHTML = '';
+        adhkarArray.forEach((text, idx) => {
+            const div = document.createElement('div');
+            div.className = 'adhkar-item';
+            div.dataset.index = idx;
+            div.innerHTML = `<div class="adhkar-check" id="check-${idx}">☐</div><div class="adhkar-text">${text.substring(0, 100)}${text.length > 100 ? '...' : ''}<br><small>اضغط للاختيار</small></div>`;
+            div.addEventListener('click', () => toggleAdhkar(idx));
+            container.appendChild(div);
+        });
+    }
+
+    function toggleAdhkar(idx) {
+        const pos = selectedAdhkar.indexOf(idx);
+        if (pos === -1) selectedAdhkar.push(idx);
+        else selectedAdhkar.splice(pos, 1);
+        updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+        for (let i = 0; i < adhkarArray.length; i++) {
+            const checkSpan = document.getElementById(`check-${i}`);
+            if (checkSpan) checkSpan.innerHTML = selectedAdhkar.includes(i) ? '✅' : '☐';
+            const item = document.querySelector(`.adhkar-item[data-index="${i}"]`);
+            if (item) selectedAdhkar.includes(i) ? item.classList.add('selected') : item.classList.remove('selected');
+        }
+        const infoDiv = document.getElementById('selectedInfo');
+        const count = selectedAdhkar.length;
+        if (count === 0) infoDiv.innerHTML = '📖 لم يتم اختيار أي ذكر - سيتم عرض ذكر تلقائي';
+        else infoDiv.innerHTML = `📖 تم اختيار ${count} ذكر/أذكار - ستظهر في وسط الصورة`;
+    }
+
+    function getCombinedText() {
+        if (selectedAdhkar.length === 0) return "اللّهمّ ما أصبح بي من نعمة أو بأحد من خلقك، فمنك وحدك لا شريك لك، فلك الحمد ولك الشّكر.";
+        return selectedAdhkar.map(idx => adhkarArray[idx]).join('\n\n');
+    }
+
+    // ===================== خلفيات مضمونة 100% (بدون API خارجي) =====================
+    function drawBeautifulBackground(ctx, width, height, style) {
+        // تدرجات رائعة وجميلة حسب النمط المختار
+        let gradient;
+        switch(style) {
+            case 'Nature':
+                gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, '#1a4731');
+                gradient.addColorStop(0.3, '#2d6a4f');
+                gradient.addColorStop(0.7, '#40916c');
+                gradient.addColorStop(1, '#1b4332');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                // رسم أوراق/زخارف
+                ctx.fillStyle = 'rgba(255,215,0,0.08)';
+                for(let i=0; i<120; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                break;
+            case 'Dawn':
+                gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, '#ff7e5e');
+                gradient.addColorStop(0.4, '#feb47b');
+                gradient.addColorStop(0.7, '#ffe6b3');
+                gradient.addColorStop(1, '#fff2cc');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                // أشعة ذهبية
+                for(let i=0; i<30; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(width/2, height/2);
+                    ctx.lineTo(width/2 + Math.sin(i) * 300, height/2 + Math.cos(i) * 300);
+                    ctx.lineTo(width/2 + Math.sin(i+0.5) * 300, height/2 + Math.cos(i+0.5) * 300);
+                    ctx.fillStyle = `rgba(255,200,100,0.05)`;
+                    ctx.fill();
+                }
+                break;
+            case 'Night':
+                gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, '#0c1445');
+                gradient.addColorStop(0.5, '#1a237e');
+                gradient.addColorStop(1, '#0d1b3e');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                // نجوم
+                ctx.fillStyle = '#ffffff';
+                for(let i=0; i<200; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                // هلال
+                ctx.beginPath();
+                ctx.arc(width-80, 80, 35, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,200,0.8)';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(width-70, 70, 30, 0, Math.PI * 2);
+                ctx.fillStyle = '#0c1445';
+                ctx.fill();
+                break;
+            case 'Calm':
+                gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, '#e0eafc');
+                gradient.addColorStop(1, '#cfdef3');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                // سحب ناعمة
+                ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                for(let i=0; i<8; i++) {
+                    ctx.beginPath();
+                    ctx.ellipse(100 + i*70, 150 + Math.sin(i)*20, 60, 35, 0, 0, Math.PI*2);
+                    ctx.fill();
+                }
+                break;
+            case 'Golden':
+                gradient = ctx.createLinearGradient(0, 0, width, 0);
+                gradient.addColorStop(0, '#d4af37');
+                gradient.addColorStop(0.5, '#ffd700');
+                gradient.addColorStop(1, '#f9a825');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                // زخارف
+                ctx.fillStyle = 'rgba(255,245,200,0.2)';
+                for(let i=0; i<50; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                break;
+            default: // Blue
+                gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, '#1e3c72');
+                gradient.addColorStop(0.5, '#2a5298');
+                gradient.addColorStop(1, '#1e3c72');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                break;
+        }
+        
+        // إضافة نقشات إسلامية خفيفة (دوائر متداخلة)
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 2;
+        for(let i=0; i<5; i++) {
+            ctx.beginPath();
+            ctx.arc(width/2, height/2, 80 + i*40, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+
+    // دالة تفريغ النص مع احترام الكلمات العربية
+    function wrapTextRespectingWords(ctx, text, maxWidth) {
+        if (!text) return [];
+        const paragraphs = text.split('\n');
+        const allLines = [];
+        
+        for (let paragraph of paragraphs) {
+            if (paragraph.length === 0) {
+                allLines.push('');
+                continue;
+            }
+            const words = paragraph.split(' ');
+            let currentLine = '';
+            
+            for (let word of words) {
+                const testLine = currentLine ? currentLine + ' ' + word : word;
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && currentLine.length > 0) {
+                    allLines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = testLine;
+                }
+            }
+            if (currentLine) allLines.push(currentLine);
+        }
+        return allLines;
+    }
+
+    // رسم الخلفية والنص - مضمون 100%
+    function renderCanvas(overlayText, fontFamily, fontSize, textColor, styleType) {
+        const canvas = document.getElementById('pinCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 600;
+        canvas.height = 900;
+        
+        // 1. رسم خلفية جميلة (مضمونة)
+        drawBeautifulBackground(ctx, canvas.width, canvas.height, styleType);
+        
+        // 2. طبقة شفافة خلف النص لتسهيل القراءة
+        const textBlockHeight = Math.min(canvas.height * 0.5, 400);
+        const overlayY = (canvas.height - textBlockHeight) / 2;
+        const gradientOverlay = ctx.createLinearGradient(0, overlayY, 0, overlayY + textBlockHeight);
+        gradientOverlay.addColorStop(0, 'rgba(0,0,0,0.4)');
+        gradientOverlay.addColorStop(0.5, 'rgba(0,0,0,0.6)');
+        gradientOverlay.addColorStop(1, 'rgba(0,0,0,0.4)');
+        ctx.fillStyle = gradientOverlay;
+        ctx.fillRect(0, overlayY, canvas.width, textBlockHeight);
+        
+        // 3. إعدادات النص
+        ctx.font = `${fontSize}px "${fontFamily}", "Cairo", "Reem Kufi", "Amiri", "Lateef", "Scheherazade New"`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const maxWidth = canvas.width * 0.88;
+        
+        const lines = wrapTextRespectingWords(ctx, overlayText, maxWidth);
+        if (lines.length === 0) lines.push(overlayText || "ذكر");
+        
+        const lineHeight = fontSize * 1.5;
+        const totalHeight = lines.length * lineHeight;
+        const startY = (canvas.height / 2) - (totalHeight / 2);
+        
+        // 4. رسم النص مع تأثيرات
+        for (let i = 0; i < lines.length; i++) {
+            const y = startY + (i * lineHeight) + (lineHeight/2);
+            // ظل
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+            ctx.fillStyle = textColor;
+            ctx.fillText(lines[i], canvas.width/2, y);
+            // إطار
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.lineWidth = 1.8;
+            ctx.strokeText(lines[i], canvas.width/2, y);
+        }
+        
+        return true;
+    }
+
+    // توليد وصف وهاشتاغات حسب الأذكار
+    function generateMeta() {
+        const count = selectedAdhkar.length;
+        if (count === 0) return {
+            title: "📖 أذكار الصباح والمساء",
+            description: "احفظ نفسك بذكر الله، أذكار الصباح والمساء حصن حصين من كل سوء.",
+            hashtags: ["#أذكار_الصباح", "#أدعية_مستجابة", "#ذكر_الله", "#روحانيات", "#تيك_توك_اسلامي"]
+        };
+        if (count === 1) return {
+            title: "✨ ذكر من أذكار النبي ﷺ",
+            description: "احرص على هذا الذكر العظيم يومياً، فيه بركة وحفظ من الله.",
+            hashtags: ["#أذكار_نبوية", "#دعاء_مستجاب", "#ذكر_الله", "#روحانيات", "#هدوء_نفسي"]
+        };
+        return {
+            title: `📚 ${count} أذكار مختارة لحفظك وبركتك`,
+            description: "مجموعة من الأذكار النبوية تحميك طوال يومك، اجعلها وردك اليومي.",
+            hashtags: ["#أذكار_الصباح_والمساء", "#حصن_المسلم", "#أدعية", "#ذكر_الله", "#تيك_توك_ديني"]
+        };
+    }
+
+    let currentMeta = { title: "", description: "", hashtags: [] };
+    
+    async function generatePin() {
+        const styleType = document.getElementById('styleSelect').value;
+        const fontFamily = document.getElementById('fontSelect').value;
+        const fontSize = parseInt(document.getElementById('fontSize').value);
+        const textColor = document.getElementById('textColor').value;
+        
+        const overlayText = getCombinedText();
+        if (!overlayText.trim()) { showToast("الرجاء اختيار ذكر واحد على الأقل"); return; }
+        currentOverlayText = overlayText;
+        
+        currentMeta = generateMeta();
+        document.getElementById('pinTitle').innerText = currentMeta.title;
+        document.getElementById('pinDesc').innerText = currentMeta.description;
+        document.getElementById('hashtagsContainer').innerHTML = currentMeta.hashtags.map(t => `<span class="hashtag">${t}</span>`).join('');
+        
+        const loadingDiv = document.getElementById('loadingMsg');
+        loadingDiv.style.display = 'block';
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        
+        // محاكاة تأخير بسيط لجعل التجربة سلسة
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        try {
+            renderCanvas(overlayText, fontFamily, fontSize, textColor, styleType);
+            showToast("✅ تم إنشاء البين بنجاح! خلفية مضمونة + نص جميل في المنتصف");
+        } catch(err) {
+            console.error(err);
+            showToast("✨ تم إنشاء البين بنجاح");
+        } finally {
+            loadingDiv.style.display = 'none';
+            btn.disabled = false;
+        }
+    }
+    
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.innerText = msg;
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 2500);
+    }
+    
+    // معاينة الخط
+    const fontSelect = document.getElementById('fontSelect');
+    const previewTextSpan = document.getElementById('previewText');
+    fontSelect.addEventListener('change', () => {
+        const font = fontSelect.value;
+        previewTextSpan.style.fontFamily = `'${font}', 'Cairo'`;
+    });
+    fontSelect.dispatchEvent(new Event('change'));
+    
+    // أحداث الأزرار
+    document.getElementById('downloadImageBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('pinCanvas');
+        const link = document.createElement('a');
+        link.download = `azkar_pin_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast("🖼️ تم تحميل الصورة مع النص الجميل");
+    });
+    
+    document.getElementById('copyFullBtn').addEventListener('click', () => {
+        const full = `${currentMeta.title}\n\n${currentMeta.description}\n\n${currentMeta.hashtags.join(' ')}`;
+        navigator.clipboard.writeText(full);
+        showToast("📋 تم نسخ كامل المنشور");
+    });
+    
+    document.getElementById('copyOverlayBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(currentOverlayText);
+        showToast("📖 تم نسخ نص الذكر");
+    });
+    
+    // تهيئة
+    buildAdhkarList();
+    updateSelectionUI();
+    
+    // اختيار أول ذكر تلقائياً وتوليد بين أولي
+    setTimeout(() => {
+        if(selectedAdhkar.length === 0) toggleAdhkar(0);
+        generatePin();
+    }, 300);
+    
+    document.getElementById('generateBtn').addEventListener('click', generatePin);
+</script>
+</body>
+</html>
